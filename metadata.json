@@ -1,0 +1,11 @@
+{
+  "name": "Sharma ji Carpentry Works",
+  "description": "Expert custom woodwork and carpentry services in Tetahali, Barharia, Siwan — featuring an interactive Google Map, Google Maps Grounding local guide, online WhatsApp booking, and an admin dashboard with gallery lightbox and camera upload.",
+  "requestFramePermissions": [
+    "camera",
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

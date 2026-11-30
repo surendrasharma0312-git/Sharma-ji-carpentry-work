@@ -2,12 +2,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sharma ji Carpentry Works | Quality Woodwork Services</title>
-<meta name="description" content="Sharma ji Carpentry Works - Expert carpenter services in Tetahali, Barharia, Siwan. Book online, call or WhatsApp us.">
-
-<!-- =================================================================
-     ★ CONFIGURATION — EDIT THESE VALUES EASILY ★
-     ================================================================= -->
-
+<meta name="description" content="Expert custom woodwork and carpentry services in Tetahali, Barharia, Siwan — featuring an interactive Google Map, Google Maps Grounding local guide, online WhatsApp booking, and an admin dashboard with gallery lightbox and camera upload.">
+<meta property="og:title" content="Sharma ji Carpentry Works | Quality Woodwork Services">
+<meta property="og:description" content="Expert custom woodwork and carpentry services in Tetahali, Barharia, Siwan — book online, explore our gallery, and find us on Google Maps.">
 
 <style>
 /* ==========================================================
@@ -25,6 +22,7 @@
   --muted:#5a6b62;
   --line:#e2ece6;
   --accent:#f4b53f;
+  --danger:#d9534f;
   --shadow:0 6px 24px rgba(15,61,46,.08);
 }
 
@@ -42,6 +40,39 @@ a{color:inherit;text-decoration:none}
 button{font-family:inherit;cursor:pointer;border:none}
 
 .container{max-width:1100px;margin:0 auto;padding:0 20px}
+
+/* ---------- GMP QUOTA BANNER ---------- */
+.gmp-quota-banner{
+  display:none;
+  background:#fffbeb;
+  border-bottom:1px solid #fde68a;
+  color:#78350f;
+  padding:10px 16px;
+  font-size:.86rem;
+  text-align:center;
+  position:sticky;
+  top:0;
+  z-index:1000;
+  box-shadow:0 2px 6px rgba(0,0,0,.06);
+}
+.gmp-quota-banner.visible{display:block}
+.gmp-quota-banner a{
+  text-decoration:underline;
+  font-weight:700;
+  color:#451a03;
+}
+.gmp-quota-banner a:hover{color:#92400e}
+
+/* ---------- TOAST ---------- */
+.toast{
+  position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);
+  background:var(--green-900);color:#fff;padding:10px 18px;border-radius:10px;
+  font-size:.9rem;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.22);
+  opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;
+  z-index:1200;max-width:92vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.error{background:#9b2c2c}
 
 /* ---------- HEADER ---------- */
 header{
@@ -70,12 +101,17 @@ header{
   display:inline-flex;align-items:center;gap:6px;transition:transform .15s ease,background .2s ease;
 }
 .btn:hover{transform:translateY(-1px)}
+.btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
 .btn-call{background:var(--accent);color:var(--green-900)}
 .btn-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}
 .btn-lang{background:#fff;color:var(--green-700)}
 .btn-primary{background:var(--green-600);color:#fff}
 .btn-primary:hover{background:var(--green-700)}
 .btn-outline{background:#fff;color:var(--green-700);border:2px solid var(--green-600)}
+.btn-outline:hover{background:var(--green-50)}
+.btn-danger{background:var(--danger);color:#fff}
+.btn-danger:hover{background:#b94340}
+.btn-sm{padding:6px 12px;font-size:.82rem;border-radius:8px}
 
 /* ---------- HERO ---------- */
 .hero{
@@ -125,7 +161,7 @@ section{padding:55px 0}
 .gallery-item{
   position:relative;border-radius:14px;overflow:hidden;
   aspect-ratio:4/3;box-shadow:var(--shadow);
-  transition:transform .25s ease;
+  transition:transform .25s ease;cursor:pointer;background:var(--green-50);
 }
 .gallery-item:hover{transform:scale(1.02)}
 .gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
@@ -135,6 +171,14 @@ section{padding:55px 0}
   background:rgba(15,61,46,.85);color:#fff;
   padding:5px 11px;border-radius:20px;font-size:.78rem;font-weight:600;
 }
+.gallery-item .zoom-hint{
+  position:absolute;right:10px;top:10px;
+  background:rgba(15,61,46,.78);color:#fff;
+  width:32px;height:32px;border-radius:50%;
+  display:grid;place-items:center;font-size:.85rem;
+  opacity:0;transition:opacity .2s ease;
+}
+.gallery-item:hover .zoom-hint{opacity:1}
 
 /* ---------- BOOKING FORM ---------- */
 .form-wrap{
@@ -144,12 +188,12 @@ section{padding:55px 0}
 }
 .form-row{margin-bottom:16px}
 label{display:block;margin-bottom:6px;font-weight:600;color:var(--green-900);font-size:.92rem}
-input,textarea{
+input,textarea,select{
   width:100%;padding:12px 14px;border:1.5px solid var(--line);
   border-radius:10px;font-size:1rem;font-family:inherit;
-  background:#fafdfb;transition:border .2s,background .2s;
+  background:#fafdfb;transition:border .2s,background .2s;color:var(--ink);
 }
-input:focus,textarea:focus{outline:none;border-color:var(--green-500);background:#fff}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--green-500);background:#fff}
 textarea{resize:vertical;min-height:90px}
 .submit-btn{
   width:100%;padding:14px;background:var(--green-600);color:#fff;
@@ -158,7 +202,17 @@ textarea{resize:vertical;min-height:90px}
   transition:background .2s;
 }
 .submit-btn:hover{background:var(--green-700)}
+.submit-btn:disabled{opacity:.6;cursor:not-allowed}
 .form-note{font-size:.85rem;color:var(--muted);text-align:center;margin-top:10px}
+.wa-ready-box{
+  display:none;margin-top:14px;padding:12px 14px;border-radius:10px;
+  background:var(--green-50);border:1px solid var(--green-400);text-align:center;
+}
+.wa-ready-box.show{display:block}
+.wa-ready-box a{
+  display:inline-flex;align-items:center;gap:6px;margin-top:8px;
+  background:#25d366;color:#fff;padding:8px 16px;border-radius:999px;font-weight:700;font-size:.9rem;
+}
 
 /* ---------- PAYMENT / UPI ---------- */
 .payment-box{
@@ -198,24 +252,83 @@ textarea{resize:vertical;min-height:90px}
 .contact-card h4{color:var(--green-700);margin-bottom:8px;font-size:1rem}
 .contact-card p{color:var(--muted);font-size:.95rem;word-break:break-word}
 
-/* ---------- MAP ---------- */
-#map{padding:44px 0 52px}
+/* ---------- INTERACTIVE MAP & MAPS GROUNDING ---------- */
+#map{padding:44px 0 56px}
 #map .section-title{margin-bottom:24px}
-.map-wrap{
-  max-width:1000px;margin:0 auto;border-radius:18px;overflow:hidden;
+.map-shell{
+  max-width:1000px;margin:0 auto;display:grid;gap:20px;
+}
+.map-card{
+  border-radius:18px;overflow:hidden;
   box-shadow:0 10px 30px rgba(15,61,46,.12);border:1px solid var(--line);
   background:#fff;
 }
-.map-wrap iframe{
-  width:100%;height:clamp(280px,42vw,420px);
-  border:0;display:block;
+.map-toolbar{
+  display:flex;gap:8px;padding:12px 14px;background:var(--green-50);
+  border-bottom:1px solid var(--line);flex-wrap:wrap;align-items:center;
 }
-@media (max-width:600px){
-  #map{padding:34px 0 42px}
-  #map .section-title{margin-bottom:20px}
-  .map-wrap{border-radius:14px}
-  .map-wrap iframe{height:280px}
+.map-toolbar input{
+  flex:1 1 220px;padding:9px 12px;font-size:.92rem;background:#fff;
 }
+.map-canvas{
+  width:100%;height:clamp(320px,46vw,440px);background:#e6efe9;position:relative;
+}
+.map-status-bar{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:10px 14px;font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);
+  background:#fff;
+}
+.map-status-bar a{color:var(--green-700);font-weight:600;text-decoration:underline}
+
+.grounding-card{
+  background:#fff;border:1px solid var(--line);border-radius:18px;
+  padding:22px;box-shadow:var(--shadow);
+}
+.grounding-header{
+  display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;
+  margin-bottom:14px;
+}
+.grounding-header h4{color:var(--green-900);font-size:1.1rem}
+.grounding-header p{color:var(--muted);font-size:.88rem;margin-top:2px}
+.grounding-presets{
+  display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;
+}
+.preset-btn{
+  background:var(--green-50);color:var(--green-900);border:1px solid var(--line);
+  padding:7px 12px;border-radius:8px;font-size:.83rem;font-weight:600;
+  transition:background .15s ease,border-color .15s ease;
+}
+.preset-btn:hover{background:#dcf2e4;border-color:var(--green-400)}
+.grounding-form{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.grounding-form input{flex:1 1 260px;padding:10px 14px;font-size:.95rem}
+.grounding-loc-opt{
+  display:inline-flex;align-items:center;gap:6px;margin-top:10px;
+  font-size:.84rem;color:var(--muted);cursor:pointer;font-weight:500;
+}
+.grounding-loc-opt input{width:auto;padding:0;margin:0}
+.grounding-result{
+  display:none;margin-top:16px;padding:16px;border-radius:12px;
+  background:#f7fbf8;border:1px solid var(--line);
+}
+.grounding-result.show{display:block}
+.grounding-text p{margin-bottom:8px;font-size:.94rem;color:var(--ink)}
+.grounding-text ul{margin:6px 0 10px 20px;font-size:.93rem;color:var(--ink)}
+.grounding-text li{margin-bottom:4px}
+.grounding-sources{
+  margin-top:12px;padding-top:12px;border-top:1px solid var(--line);
+}
+.grounding-sources h5{
+  font-size:.84rem;text-transform:uppercase;letter-spacing:.4px;
+  color:var(--green-700);margin-bottom:8px;
+}
+.source-list{display:flex;flex-wrap:wrap;gap:8px}
+.source-link{
+  display:inline-flex;align-items:center;gap:6px;
+  background:#fff;border:1px solid var(--green-400);color:var(--green-900);
+  padding:6px 11px;border-radius:8px;font-size:.83rem;font-weight:600;
+  transition:background .15s ease;
+}
+.source-link:hover{background:var(--green-50)}
 
 /* ---------- FOOTER ---------- */
 footer{
@@ -223,7 +336,8 @@ footer{
 }
 footer p{font-size:.9rem;margin-bottom:6px}
 footer a{color:var(--accent)}
-.admin-link{display:inline-block;margin-top:12px;font-size:.85rem;opacity:.8}
+.admin-link{display:inline-block;margin-top:12px;font-size:.85rem;opacity:.85}
+.admin-link:hover{opacity:1;text-decoration:underline}
 
 /* ---------- FLOATING BUTTONS ---------- */
 .floating{
@@ -240,18 +354,90 @@ footer a{color:var(--accent)}
 .fab.wa{background:#25d366}
 .fab.call{background:var(--green-700)}
 
-/* ---------- ADMIN ---------- */
-.admin-view{display:none;min-height:100vh;background:var(--cream);padding:40px 20px}
+/* ---------- ADMIN DASHBOARD ---------- */
+.admin-view{display:none;min-height:100vh;background:var(--cream);padding:32px 20px 60px}
 .admin-view.active{display:block}
 .admin-box{
-  max-width:960px;margin:0 auto;background:#fff;
+  max-width:1020px;margin:0 auto;background:#fff;
   border-radius:16px;padding:28px;box-shadow:var(--shadow);border:1px solid var(--line);
 }
 .admin-header{
   display:flex;justify-content:space-between;align-items:center;
   margin-bottom:20px;flex-wrap:wrap;gap:12px;
+  padding-bottom:16px;border-bottom:1px solid var(--line);
 }
-.admin-header h2{color:var(--green-900)}
+.admin-header h2{color:var(--green-900);font-size:1.45rem}
+.admin-tabs{
+  display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap;
+  border-bottom:1px solid var(--line);padding-bottom:12px;
+}
+.admin-tab{
+  padding:9px 16px;border-radius:10px;font-weight:700;font-size:.92rem;
+  background:var(--green-50);color:var(--green-900);border:1px solid transparent;
+  transition:all .15s ease;
+}
+.admin-tab.active{
+  background:var(--green-700);color:#fff;border-color:var(--green-700);
+}
+.admin-panel-section{display:none}
+.admin-panel-section.active{display:block}
+
+/* Admin Gallery Upload Card */
+.upload-card{
+  background:var(--green-50);border:1.5px dashed var(--green-400);
+  border-radius:14px;padding:20px;margin-bottom:24px;
+}
+.upload-card-head{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+  margin-bottom:14px;
+}
+.upload-card-head h3{color:var(--green-900);font-size:1.08rem}
+.upload-card-head p{color:var(--muted);font-size:.86rem}
+.upload-actions-row{
+  display:flex;gap:10px;flex-wrap:wrap;align-items:center;
+}
+.upload-preview-wrap{
+  display:none;margin-top:16px;background:#fff;border:1px solid var(--line);
+  border-radius:12px;padding:16px;
+}
+.upload-preview-wrap.show{
+  display:grid;grid-template-columns:220px 1fr;gap:18px;align-items:start;
+}
+.upload-preview-thumb{
+  width:100%;aspect-ratio:4/3;border-radius:10px;overflow:hidden;
+  border:1px solid var(--line);background:#f3f7f4;position:relative;cursor:pointer;
+}
+.upload-preview-thumb img{width:100%;height:100%;object-fit:cover}
+.upload-fields{display:grid;gap:12px}
+.upload-fields-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.upload-submit-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+/* Admin Gallery Grid */
+.admin-gallery-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;
+}
+.admin-photo-card{
+  background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  box-shadow:0 4px 14px rgba(15,61,46,.06);display:flex;flex-direction:column;
+}
+.admin-photo-thumb{
+  position:relative;aspect-ratio:4/3;overflow:hidden;cursor:pointer;background:var(--green-50);
+}
+.admin-photo-thumb img{
+  width:100%;height:100%;object-fit:cover;transition:transform .3s ease;
+}
+.admin-photo-thumb:hover img{transform:scale(1.05)}
+.admin-photo-badge{
+  position:absolute;left:8px;bottom:8px;background:rgba(15,61,46,.86);color:#fff;
+  padding:3px 9px;border-radius:999px;font-size:.74rem;font-weight:600;
+}
+.admin-photo-body{padding:12px;display:flex;flex-direction:column;gap:8px;flex:1}
+.admin-photo-title{font-weight:700;color:var(--green-900);font-size:.94rem}
+.admin-photo-meta{font-size:.78rem;color:var(--muted)}
+.admin-photo-actions{display:flex;gap:8px;margin-top:auto;padding-top:4px}
+.admin-photo-actions button{flex:1;justify-content:center}
+
+/* Bookings List */
 .booking-item{
   background:var(--green-50);border:1px solid var(--green-400);
   border-radius:12px;padding:16px;margin-bottom:12px;
@@ -261,19 +447,93 @@ footer a{color:var(--accent)}
 .booking-item .info p{font-size:.92rem;color:var(--ink);margin:2px 0}
 .booking-item .meta{font-size:.8rem;color:var(--muted);margin-top:6px}
 .del-btn{
-  background:#d9534f;color:#fff;padding:8px 14px;border-radius:8px;
+  background:var(--danger);color:#fff;padding:8px 14px;border-radius:8px;
   font-weight:600;font-size:.88rem;height:fit-content;
 }
 .del-btn:hover{background:#b94340}
 .login-box{
-  max-width:380px;margin:80px auto;background:#fff;padding:32px;
+  max-width:410px;margin:60px auto;background:#fff;padding:32px;
   border-radius:16px;box-shadow:var(--shadow);text-align:center;border:1px solid var(--line);
 }
 .login-box h2{color:var(--green-900);margin-bottom:8px}
 .login-box p{color:var(--muted);margin-bottom:20px;font-size:.92rem}
 .empty{text-align:center;padding:40px;color:var(--muted)}
 
+/* ---------- MODALS (LIGHTBOX & CAMERA) ---------- */
+.modal-backdrop{
+  display:none;position:fixed;inset:0;z-index:1100;
+  background:rgba(10,24,18,.88);
+  align-items:center;justify-content:center;padding:16px;
+}
+.modal-backdrop.open{display:flex}
+
+/* Image Lightbox */
+.lightbox-shell{
+  width:100%;max-width:980px;max-height:92vh;
+  display:flex;flex-direction:column;gap:12px;color:#fff;
+}
+.lightbox-topbar{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+}
+.lightbox-info h3{font-size:1.1rem;line-height:1.2}
+.lightbox-info span{font-size:.84rem;color:#c9dfd2}
+.lightbox-controls{display:flex;gap:8px;align-items:center}
+.lightbox-btn{
+  background:rgba(255,255,255,.14);color:#fff;padding:8px 13px;border-radius:8px;
+  font-weight:600;font-size:.88rem;transition:background .15s ease;
+}
+.lightbox-btn:hover{background:rgba(255,255,255,.26)}
+.lightbox-stage{
+  position:relative;flex:1;min-height:260px;max-height:74vh;
+  display:flex;align-items:center;justify-content:center;overflow:auto;
+  border-radius:14px;background:rgba(0,0,0,.35);padding:10px;
+}
+.lightbox-stage img{
+  max-height:70vh;max-width:100%;object-fit:contain;border-radius:10px;
+  transition:transform .2s ease;
+}
+.lightbox-stage img.zoomed{
+  max-height:none;max-width:none;width:155%;cursor:zoom-out;
+}
+.lightbox-nav{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:44px;height:44px;border-radius:50%;
+  background:rgba(15,61,46,.85);color:#fff;font-size:1.3rem;
+  display:grid;place-items:center;border:1px solid rgba(255,255,255,.25);
+}
+.lightbox-nav:hover{background:var(--green-600)}
+.lightbox-nav.prev{left:12px}
+.lightbox-nav.next{right:12px}
+
+/* Camera Modal */
+.camera-modal-card{
+  width:100%;max-width:600px;background:#fff;border-radius:16px;overflow:hidden;
+  box-shadow:0 16px 40px rgba(0,0,0,.35);
+}
+.camera-modal-head{
+  background:var(--green-900);color:#fff;padding:14px 18px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.camera-modal-head h3{font-size:1.05rem}
+.camera-stage{
+  position:relative;background:#0d1712;aspect-ratio:4/3;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+.camera-stage video{width:100%;height:100%;object-fit:cover}
+.camera-error-msg{
+  display:none;padding:24px;text-align:center;color:#e6efe9;font-size:.92rem;
+}
+.camera-error-msg.show{display:block}
+.camera-modal-footer{
+  padding:14px 18px;display:flex;justify-content:space-between;align-items:center;
+  gap:10px;flex-wrap:wrap;background:#f7fbf8;border-top:1px solid var(--line);
+}
+
 /* ---------- RESPONSIVE ---------- */
+@media (max-width:700px){
+  .upload-preview-wrap.show{grid-template-columns:1fr}
+  .upload-fields-row{grid-template-columns:1fr}
+}
 @media (max-width:600px){
   .hero h2{font-size:1.6rem}
   .nav{padding:10px 12px}
@@ -281,7 +541,9 @@ footer a{color:var(--accent)}
   .btn{padding:7px 11px;font-size:.82rem}
   section{padding:40px 0}
   .section-title h3{font-size:1.4rem}
-  .form-wrap,.payment-box{padding:20px}
+  .form-wrap,.payment-box,.admin-box{padding:20px}
+  #map{padding:34px 0 42px}
+  .map-canvas{height:300px}
 }
 
 /* Hide main site when admin view is active */
@@ -290,6 +552,18 @@ body.admin-mode .floating{display:none}
 </style>
 </head>
 <body>
+
+<!-- GOOGLE MAPS QUOTA DEFENSE BANNER -->
+<div class="gmp-quota-banner" id="gmpQuotaBanner" role="alert">
+  <span>
+    Google Maps Platform quota reached. If you are the app owner, visit
+    <a href="https://developers.google.com/maps/ai/ai-studio?utm_campaign=gmp_mcp_codeassist_v1_aistudio#quota_exceeded_errors" target="_blank" rel="noopener noreferrer">maps developer site</a>
+    for instructions to update your account.
+  </span>
+</div>
+
+<!-- GLOBAL TOAST -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <!-- ============== MAIN SITE ============== -->
 <div class="site">
@@ -305,7 +579,7 @@ body.admin-mode .floating{display:none}
         </div>
       </div>
       <div class="nav-actions">
-        <button class="btn btn-lang" id="langBtn">हिंदी</button>
+        <button class="btn btn-lang" id="langBtn" type="button">हिंदी</button>
         <a class="btn btn-call" id="callBtnHeader" href="tel:+919801050312">📞 <span data-i18n="call">Call Now</span></a>
       </div>
     </div>
@@ -370,65 +644,45 @@ body.admin-mode .floating{display:none}
     <div class="container">
       <div class="section-title">
         <h3 data-i18n="gallery_title">Our Work Gallery</h3>
-        <p data-i18n="gallery_sub">A glimpse of recent projects</p>
+        <p data-i18n="gallery_sub">A glimpse of recent projects — tap any photo to view larger</p>
       </div>
-      <!-- ========================================================
-           GALLERY PHOTOS — Real project photos
-           To change: replace the src="..." URLs below with your own
-           image links or use local paths (e.g., src="images/work1.jpg")
-           ======================================================== -->
-      <div class="grid gallery-grid">
-        <div class="gallery-item">
-          <img src="https://customer-assets.emergentagent.com/job_builder-hub-442/artifacts/42gdqpn7_IMG-20260422-WA0007.jpg" alt="Wooden almirah" loading="lazy">
-          <span class="tag" data-i18n="g_tag_almirah">Almirah</span>
-        </div>
-        <div class="gallery-item">
-          <img src="https://customer-assets.emergentagent.com/job_builder-hub-442/artifacts/1hq3991m_IMG-20260422-WA0008.jpg" alt="Loft storage cabinets" loading="lazy">
-          <span class="tag" data-i18n="g_tag_loft">Loft Storage</span>
-        </div>
-        <div class="gallery-item">
-          <img src="https://customer-assets.emergentagent.com/job_builder-hub-442/artifacts/kdmiqu00_IMG-20260422-WA0009.jpg" alt="Designer wall panel" loading="lazy">
-          <span class="tag" data-i18n="g_tag_wall">Wall Panel</span>
-        </div>
-        <div class="gallery-item">
-          <img src="https://customer-assets.emergentagent.com/job_builder-hub-442/artifacts/q4mhbhee_IMG-20260422-WA0006.jpg" alt="Interior woodwork in progress" loading="lazy">
-          <span class="tag" data-i18n="g_tag_interior">Interior Work</span>
-        </div>
-        <div class="gallery-item">
-          <img src="https://customer-assets.emergentagent.com/job_builder-hub-442/artifacts/cwcv9dz2_IMG-20260422-WA0001.jpg" alt="Modular kitchen" loading="lazy">
-          <span class="tag" data-i18n="g_tag_kitchen">Modular Kitchen</span>
-        </div>
-      </div>
+      <div class="grid gallery-grid" id="publicGalleryGrid"></div>
       <div style="text-align:center;margin-top:26px">
-        <a href="https://photos.app.goo.gl/qgEpJZh6k2g7P3WJ9" target="_blank" rel="noopener" class="btn btn-outline" data-i18n="gallery_more">📷 View More Photos</a>
+        <a href="https://photos.app.goo.gl/qgEpJZh6k2g7P3WJ9" target="_blank" rel="noopener noreferrer" class="btn btn-outline" data-i18n="gallery_more">📷 View More Photos</a>
       </div>
     </div>
   </section>
+
+  <!-- BOOKING -->
   <section id="booking">
     <div class="container">
       <div class="section-title">
         <h3 data-i18n="book_title">Book a Service</h3>
         <p data-i18n="book_sub">Fill the form — we’ll confirm on WhatsApp instantly</p>
       </div>
-      <form class="form-wrap" id="bookingForm" onsubmit="sendToWhatsApp(event)">
+      <form class="form-wrap" id="bookingForm">
         <div class="form-row">
           <label for="name" data-i18n="f_name">Your Name</label>
-          <input type="text" id="name" name="name" required="" placeholder="e.g. Ramesh Kumar">
+          <input type="text" id="name" name="name" required placeholder="e.g. Ramesh Kumar">
         </div>
         <div class="form-row">
           <label for="phone" data-i18n="f_phone">Phone Number</label>
-          <input type="tel" id="phone" name="phone" required="" pattern="[0-9+\-\s]{7,15}" placeholder="e.g. 9876543210">
+          <input type="tel" id="phone" name="phone" required pattern="[0-9+\-\s]{7,15}" placeholder="e.g. 9876543210">
         </div>
         <div class="form-row">
           <label for="address" data-i18n="f_addr">Address</label>
-          <input type="text" id="address" name="address" required="" placeholder="House, Village, District">
+          <input type="text" id="address" name="address" required placeholder="House, Village, District">
         </div>
         <div class="form-row">
           <label for="work" data-i18n="f_work">Work Details</label>
-          <textarea id="work" name="work" required="" placeholder="Describe what you need — e.g. 2 doors, one almirah..."></textarea>
+          <textarea id="work" name="work" required placeholder="Describe what you need — e.g. 2 doors, one almirah..."></textarea>
         </div>
         <button type="submit" class="submit-btn" data-i18n="f_submit">📲 Submit &amp; Send to WhatsApp</button>
-        <p class="form-note" data-i18n="f_note">Your details are saved locally &amp; a WhatsApp chat will open automatically.</p>
+        <p class="form-note" data-i18n="f_note">Your details are saved locally &amp; a WhatsApp link will be ready immediately.</p>
+        <div class="wa-ready-box" id="waReadyBox">
+          <p id="waReadyMsg" style="font-size:.9rem;color:var(--green-900);font-weight:600"></p>
+          <a id="waReadyLink" href="https://wa.me/919801050312" target="_blank" rel="noopener noreferrer">💬 Open WhatsApp Chat</a>
+        </div>
       </form>
     </div>
   </section>
@@ -448,7 +702,7 @@ body.admin-mode .floating{display:none}
         </div>
         <div class="upi-id">
           <span id="upiIdText">9801050312@upi</span>
-          <button class="copy-btn" id="copyUpiBtn" data-i18n="copy">Copy</button>
+          <button class="copy-btn" id="copyUpiBtn" type="button" data-i18n="copy">Copy</button>
         </div>
         <p style="font-size:.85rem;color:var(--muted);margin-top:12px" data-i18n="pay_note">After payment, please share screenshot on WhatsApp.</p>
       </div>
@@ -499,7 +753,7 @@ body.admin-mode .floating{display:none}
         </div>
         <div class="contact-card">
           <h4 data-i18n="c_wa">💬 WhatsApp</h4>
-          <p><a id="waLink" href="https://wa.me/919801050312" target="_blank">Chat on WhatsApp</a></p>
+          <p><a id="waLink" href="https://wa.me/919801050312" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a></p>
         </div>
         <div class="contact-card">
           <h4 data-i18n="c_addr">📍 Address</h4>
@@ -513,14 +767,57 @@ body.admin-mode .floating{display:none}
     </div>
   </section>
 
-  <!-- MAP -->
+  <!-- INTERACTIVE GOOGLE MAP + MAPS GROUNDING LOCAL GUIDE -->
   <section id="map">
     <div class="container">
       <div class="section-title">
         <h3 data-i18n="map_title">Find Us on Map</h3>
+        <p data-i18n="map_sub">Interactive workshop map &amp; live Google Maps area guide for Tetahali, Barharia, Siwan</p>
       </div>
-      <div class="map-wrap">
-        <iframe src="https://www.google.com/maps?q=Shree%20Mishri%20Sharma%20Niwas%2C%20Tetahali%2C%20Bihar%20841232&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Sharma ji Carpentry Works — Shree Mishri Sharma Niwas, Tetahali, Bihar 841232"></iframe>
+      <div class="map-shell">
+        <div class="map-card">
+          <div class="map-toolbar">
+            <input type="text" id="mapSearchInput" placeholder="Search nearby places (e.g. hardware stores, Barharia, Siwan Junction)...">
+            <button type="button" class="btn btn-primary btn-sm" id="mapSearchBtn">🔍 Search Area</button>
+            <button type="button" class="btn btn-outline btn-sm" id="resetWorkshopBtn">📍 Workshop</button>
+            <button type="button" class="btn btn-outline btn-sm" id="myLocationBtn">🧭 My Location</button>
+          </div>
+          <div id="interactiveMap" class="map-canvas" aria-label="Interactive Google Map showing Sharma ji Carpentry Works"></div>
+          <div class="map-status-bar">
+            <span id="mapStatusText">Loading interactive Google Map...</span>
+            <a id="openInMapsLink" href="https://www.google.com/maps/search/?api=1&query=Shree+Mishri+Sharma+Niwas,+Tetahali,+Bihar+841232" target="_blank" rel="noopener noreferrer">Open in Google Maps ↗</a>
+          </div>
+        </div>
+
+        <!-- MAPS GROUNDING ASSISTANT -->
+        <div class="grounding-card" id="mapsGroundingCard">
+          <div class="grounding-header">
+            <div>
+              <h4 data-i18n="mg_title">🗺️ Local Area &amp; Directions Guide</h4>
+              <p data-i18n="mg_sub">Ask about landmarks, routes to Tetahali, or nearby timber &amp; hardware markets using live Google Maps data.</p>
+            </div>
+          </div>
+          <div class="grounding-presets">
+            <button type="button" class="preset-btn" data-mg-query="How can I reach Tetahali, Barharia, Siwan from Siwan Junction?">🚆 Route from Siwan Junction</button>
+            <button type="button" class="preset-btn" data-mg-query="What hardware, plywood, or timber shops are near Barharia and Siwan, Bihar?">🪵 Nearby Timber &amp; Hardware Shops</button>
+            <button type="button" class="preset-btn" data-mg-query="What are the major landmarks and nearby towns around Tetahali, Barharia, Bihar 841232?">🏘️ Nearby Towns &amp; Landmarks</button>
+          </div>
+          <form class="grounding-form" id="mapsGroundingForm">
+            <input type="text" id="mapsGroundingInput" maxlength="400" required placeholder="Ask about directions, nearby markets, or service areas...">
+            <button type="submit" class="btn btn-primary" id="mapsGroundingBtn">Ask Maps Guide</button>
+          </form>
+          <label class="grounding-loc-opt">
+            <input type="checkbox" id="useMyLocationCheck">
+            <span>Include my current location for more relevant nearby results</span>
+          </label>
+          <div class="grounding-result" id="mapsGroundingResult">
+            <div class="grounding-text" id="mapsGroundingText"></div>
+            <div class="grounding-sources" id="mapsGroundingSourcesWrap" style="display:none">
+              <h5>Google Maps Sources</h5>
+              <div class="source-list" id="mapsGroundingSources"></div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -530,7 +827,7 @@ body.admin-mode .floating{display:none}
     <p><strong id="footerBrand">Sharma ji Carpentry Works</strong></p>
     <p data-i18n="footer_sub">Quality woodwork in Tetahali, Barharia, Siwan</p>
     <p>© <span id="year">2026</span> — <span data-i18n="rights">All rights reserved.</span></p>
-    <a href="#" class="admin-link" id="adminLinkBtn" data-i18n="admin_link">🔐 Admin Panel</a>
+    <a href="#admin" class="admin-link" id="adminLinkBtn" data-i18n="admin_link">🔐 Admin Panel</a>
   </footer>
 
 </div>
@@ -539,53 +836,708 @@ body.admin-mode .floating{display:none}
 
 <!-- ============== ADMIN VIEW ============== -->
 <div class="admin-view" id="adminView">
+  <!-- First-run Admin Setup (shown only if ADMIN_PASSWORD env var is not set and not yet claimed) -->
+  <div class="login-box" id="setupBox" style="display:none">
+    <h2>🔐 Set Up Admin Password</h2>
+    <p>Create your admin password to protect gallery uploads and dashboard access.</p>
+    <form id="adminSetupForm">
+      <div class="form-row" style="text-align:left">
+        <label for="setupPass">New Admin Password (min 6 characters)</label>
+        <input type="password" id="setupPass" required minlength="6" maxlength="128" autocomplete="new-password">
+      </div>
+      <div class="form-row" style="text-align:left">
+        <label for="setupPassConfirm">Confirm Password</label>
+        <input type="password" id="setupPassConfirm" required minlength="6" maxlength="128" autocomplete="new-password">
+      </div>
+      <button type="submit" class="submit-btn" id="setupSubmitBtn">Save Password &amp; Enter Dashboard</button>
+      <p class="form-note" id="setupError" style="color:var(--danger);display:none"></p>
+    </form>
+    <a href="#site" class="backToSiteBtn" style="display:inline-block;margin-top:16px;font-size:.88rem;color:var(--green-700)">← Back to website</a>
+  </div>
+
   <!-- Login -->
   <div class="login-box" id="loginBox">
     <h2>🔐 Admin Login</h2>
-    <p>Enter password to view bookings</p>
-    <form>
+    <p>Enter your admin password to manage project gallery &amp; bookings</p>
+    <form id="adminLoginForm">
       <div class="form-row" style="text-align:left">
         <label for="adminPass">Password</label>
-        <input type="password" id="adminPass" required="" autocomplete="current-password">
+        <input type="password" id="adminPass" required autocomplete="current-password">
       </div>
-      <button type="submit" class="submit-btn">Login</button>
-      <p class="form-note" id="loginError" style="color:#d9534f;display:none">Wrong password. Try again.</p>
+      <button type="submit" class="submit-btn" id="loginSubmitBtn">Login</button>
+      <p class="form-note" id="loginError" style="color:var(--danger);display:none">Wrong password. Try again.</p>
     </form>
-    <a href="#" id="backToSiteBtn" style="display:inline-block;margin-top:16px;font-size:.88rem;color:var(--green-700)">← Back to website</a>
+    <a href="#site" class="backToSiteBtn" style="display:inline-block;margin-top:16px;font-size:.88rem;color:var(--green-700)">← Back to website</a>
   </div>
 
   <!-- Dashboard -->
   <div class="admin-box" id="adminBox" style="display:none">
     <div class="admin-header">
       <div>
-        <h2>📋 Bookings Dashboard</h2>
-        <p style="color:var(--muted);font-size:.9rem">Total: <strong id="count">0</strong></p>
+        <h2>🛠️ Admin Dashboard</h2>
+        <p style="color:var(--muted);font-size:.9rem">Manage project gallery photos, camera uploads, and customer bookings</p>
       </div>
-      <div style="display:flex;gap:8px">
-        <button class="btn btn-outline" id="exportBtn">⬇ Export</button>
-        <button class="btn btn-ghost" id="logoutBtn" style="background:var(--green-700);color:#fff;border:none">Logout</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn btn-outline btn-sm" id="viewSiteBtn">← Website</button>
+        <button type="button" class="btn btn-primary btn-sm" id="logoutBtn">Logout</button>
       </div>
     </div>
-    <div id="bookingList"></div>
+
+    <!-- Tabs -->
+    <div class="admin-tabs" role="tablist">
+      <button type="button" class="admin-tab active" data-tab="gallery" id="tabGalleryBtn">
+        📷 Project Gallery (<span id="galleryCount">0</span>)
+      </button>
+      <button type="button" class="admin-tab" data-tab="bookings" id="tabBookingsBtn">
+        📋 Bookings (<span id="count">0</span>)
+      </button>
+    </div>
+
+    <!-- GALLERY MANAGER TAB -->
+    <div class="admin-panel-section active" id="panelGallery">
+      <div class="upload-card">
+        <div class="upload-card-head">
+          <div>
+            <h3>📸 Upload New Project Image</h3>
+            <p>Capture a finished project directly with your camera or choose a photo from your device.</p>
+          </div>
+          <div class="upload-actions-row">
+            <button type="button" class="btn btn-primary" id="openCameraBtn">📷 Open Camera</button>
+            <button type="button" class="btn btn-outline" id="triggerCameraFileBtn">📁 Camera / Choose Photo</button>
+            <input type="file" id="cameraFileInput" accept="image/*" capture="environment" style="display:none">
+          </div>
+        </div>
+
+        <div class="upload-preview-wrap" id="uploadPreviewWrap">
+          <div class="upload-preview-thumb" id="uploadPreviewThumb" title="Click to view larger">
+            <img id="uploadPreviewImg" alt="New project preview">
+          </div>
+          <div class="upload-fields">
+            <div class="upload-fields-row">
+              <div>
+                <label for="projectTitleInput">Project Title</label>
+                <input type="text" id="projectTitleInput" maxlength="80" placeholder="e.g. Teak Main Door Polish">
+              </div>
+              <div>
+                <label for="projectCategorySelect">Category Tag</label>
+                <select id="projectCategorySelect">
+                  <option value="Almirah">Almirah</option>
+                  <option value="Modular Kitchen">Modular Kitchen</option>
+                  <option value="Doors &amp; Windows">Doors &amp; Windows</option>
+                  <option value="Wall Panel">Wall Panel</option>
+                  <option value="Bed &amp; Furniture">Bed &amp; Furniture</option>
+                  <option value="Loft Storage">Loft Storage</option>
+                  <option value="Interior Work">Interior Work</option>
+                  <option value="Repair &amp; Polish">Repair &amp; Polish</option>
+                </select>
+              </div>
+            </div>
+            <div class="upload-submit-row">
+              <button type="button" class="btn btn-primary" id="saveUploadBtn">💾 Save to Gallery</button>
+              <button type="button" class="btn btn-outline" id="previewLargeBtn">🔍 View Larger</button>
+              <button type="button" class="btn btn-outline" id="clearUploadBtn">✕ Cancel</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-gallery-grid" id="adminGalleryGrid"></div>
+    </div>
+
+    <!-- BOOKINGS TAB -->
+    <div class="admin-panel-section" id="panelBookings">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px">
+        <h3 style="color:var(--green-900);font-size:1.1rem">Customer Bookings</h3>
+        <button type="button" class="btn btn-outline btn-sm" id="exportBtn">⬇ Export CSV</button>
+      </div>
+      <div id="bookingList"></div>
+    </div>
   </div>
 </div>
 <!-- ============== END ADMIN ============== -->
 
 
+<!-- ============== IMAGE LIGHTBOX MODAL ============== -->
+<div class="modal-backdrop" id="imageLightbox" role="dialog" aria-modal="true" aria-label="Large project image viewer">
+  <div class="lightbox-shell">
+    <div class="lightbox-topbar">
+      <div class="lightbox-info">
+        <h3 id="lightboxTitle">Project Photo</h3>
+        <span id="lightboxMeta"></span>
+      </div>
+      <div class="lightbox-controls">
+        <button type="button" class="lightbox-btn" id="lightboxZoomBtn">🔍 Zoom In</button>
+        <button type="button" class="lightbox-btn" id="lightboxCloseBtn">✕ Close</button>
+      </div>
+    </div>
+    <div class="lightbox-stage" id="lightboxStage">
+      <button type="button" class="lightbox-nav prev" id="lightboxPrevBtn" aria-label="Previous image">‹</button>
+      <img id="lightboxImg" alt="Enlarged project preview">
+      <button type="button" class="lightbox-nav next" id="lightboxNextBtn" aria-label="Next image">›</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============== CAMERA CAPTURE MODAL ============== -->
+<div class="modal-backdrop" id="cameraModal" role="dialog" aria-modal="true" aria-label="Camera project photo capture">
+  <div class="camera-modal-card">
+    <div class="camera-modal-head">
+      <h3>📷 Take Project Photo</h3>
+      <button type="button" class="lightbox-btn" id="closeCameraBtn">✕</button>
+    </div>
+    <div class="camera-stage">
+      <video id="cameraVideo" autoplay playsinline muted></video>
+      <div class="camera-error-msg" id="cameraErrorMsg">
+        <p id="cameraErrorText">Camera access is unavailable in this browser.</p>
+        <button type="button" class="btn btn-call" id="cameraFallbackPickerBtn" style="margin-top:12px">📁 Use Device Camera / Photo Picker</button>
+      </div>
+    </div>
+    <div class="camera-modal-footer">
+      <button type="button" class="btn btn-outline btn-sm" id="switchCameraBtn">🔄 Switch Camera</button>
+      <div style="display:flex;gap:8px">
+        <button type="button" class="btn btn-outline btn-sm" id="cancelCameraBtn">Cancel</button>
+        <button type="button" class="btn btn-primary" id="capturePhotoBtn">📸 Capture Photo</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- FLOATING BUTTONS -->
 <div class="floating">
-  <a class="fab wa" id="floatWA" title="WhatsApp" href="https://wa.me/919801050312">💬</a>
+  <a class="fab wa" id="floatWA" title="WhatsApp" href="https://wa.me/919801050312" target="_blank" rel="noopener noreferrer">💬</a>
   <a class="fab call" id="floatCall" title="Call" href="tel:+919801050312">📞</a>
 </div>
 
-
-
-
-
 <script>
-/* ===================== CONFIG ===================== */
-const ADMIN_PASSWORD = "sharma123"; // 🔑 Change this to your own password
+/* ===================== EARLY GOOGLE MAPS QUOTA DEFENSE (TIER 1) ===================== */
+(function initQuotaDefense(){
+  window.gm_authFailure = function(){
+    window.dispatchEvent(new CustomEvent('gmp-quota-exceeded'));
+  };
+  const origError = console.error;
+  console.error = function(...args){
+    origError.apply(console, args);
+    const msg = args.map((a) => String(a)).join(' ');
+    if(msg.includes('OverQuotaMapError') || msg.includes('QuotaExceededError')){
+      window.dispatchEvent(new CustomEvent('gmp-quota-exceeded'));
+    }
+  };
+  window.addEventListener('gmp-quota-exceeded', function(){
+    const banner = document.getElementById('gmpQuotaBanner');
+    if(banner) banner.classList.add('visible');
+  });
+})();
+
+/* ===================== STATE & HELPERS ===================== */
 const BOOKINGS_KEY = "srmCarpentryBookings";
+const GMP_ATTRIBUTION_ID = "gmp_mcp_codeassist_v1_aistudio";
+
+let adminToken = null; // Held strictly in memory (never localStorage/sessionStorage)
+let galleryItems = [];
+let lightboxImages = [];
+let lightboxIndex = 0;
+let pendingImageDataUrl = null;
+let cameraStream = null;
+let cameraFacingMode = "environment";
+
+let toastTimer = null;
+function showToast(message, isError){
+  const el = document.getElementById("toast");
+  el.textContent = message;
+  el.classList.toggle("error", Boolean(isError));
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
+}
+
+function isSafeImageSrc(url){
+  if(typeof url !== "string") return false;
+  if(url.startsWith("/uploads/")) return true;
+  if(url.startsWith("data:image/jpeg;base64,") || url.startsWith("data:image/png;base64,") || url.startsWith("data:image/webp;base64,")) return true;
+  try{
+    const u = new URL(url);
+    return u.protocol === "https:" || u.protocol === "http:";
+  }catch(e){
+    return false;
+  }
+}
+
+function isSafeHttpUrl(url){
+  try{
+    const u = new URL(url);
+    return u.protocol === "https:" || u.protocol === "http:";
+  }catch(e){
+    return false;
+  }
+}
+
+/* ===================== GALLERY LOADING & RENDERING ===================== */
+async function loadGallery(){
+  try{
+    const res = await fetch("/api/gallery");
+    if(!res.ok) throw new Error("Failed to load gallery");
+    const data = await res.json();
+    galleryItems = Array.isArray(data.items) ? data.items : [];
+    renderPublicGallery();
+    renderAdminGallery();
+  }catch(err){
+    console.warn("Gallery load error:", err);
+  }
+}
+
+function getCategoryLabel(item){
+  if(currentLang === "hi" && item.tagKey && translations.hi[item.tagKey]){
+    return translations.hi[item.tagKey];
+  }
+  return item.category || "Project";
+}
+
+function renderPublicGallery(){
+  const grid = document.getElementById("publicGalleryGrid");
+  grid.textContent = "";
+
+  galleryItems.forEach((item, index) => {
+    if(!isSafeImageSrc(item.url)) return;
+
+    const card = document.createElement("div");
+    card.className = "gallery-item";
+    card.setAttribute("role", "button");
+    card.setAttribute("tabindex", "0");
+    card.setAttribute("aria-label", "View " + (item.title || item.category) + " larger");
+
+    const img = document.createElement("img");
+    img.src = item.url;
+    img.alt = item.title || item.category || "Carpentry project";
+    img.loading = "lazy";
+
+    const zoomHint = document.createElement("span");
+    zoomHint.className = "zoom-hint";
+    zoomHint.textContent = "🔍";
+
+    const tag = document.createElement("span");
+    tag.className = "tag";
+    tag.textContent = getCategoryLabel(item);
+
+    card.appendChild(img);
+    card.appendChild(zoomHint);
+    card.appendChild(tag);
+
+    const open = () => openLightbox(galleryItems, index);
+    card.addEventListener("click", open);
+    card.addEventListener("keydown", (ev) => {
+      if(ev.key === "Enter" || ev.key === " "){
+        ev.preventDefault();
+        open();
+      }
+    });
+
+    grid.appendChild(card);
+  });
+}
+
+function renderAdminGallery(){
+  const countEl = document.getElementById("galleryCount");
+  if(countEl) countEl.textContent = String(galleryItems.length);
+
+  const grid = document.getElementById("adminGalleryGrid");
+  if(!grid) return;
+  grid.textContent = "";
+
+  if(galleryItems.length === 0){
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.style.gridColumn = "1 / -1";
+    empty.textContent = "No gallery photos yet. Use the camera or upload button above to add your first project!";
+    grid.appendChild(empty);
+    return;
+  }
+
+  galleryItems.forEach((item, index) => {
+    if(!isSafeImageSrc(item.url)) return;
+
+    const card = document.createElement("div");
+    card.className = "admin-photo-card";
+
+    const thumb = document.createElement("div");
+    thumb.className = "admin-photo-thumb";
+    thumb.title = "Click to view full size";
+    thumb.addEventListener("click", () => openLightbox(galleryItems, index));
+
+    const img = document.createElement("img");
+    img.src = item.url;
+    img.alt = item.title || "Project image";
+    img.loading = "lazy";
+
+    const badge = document.createElement("span");
+    badge.className = "admin-photo-badge";
+    badge.textContent = item.category || "Project";
+
+    thumb.appendChild(img);
+    thumb.appendChild(badge);
+
+    const body = document.createElement("div");
+    body.className = "admin-photo-body";
+
+    const titleEl = document.createElement("div");
+    titleEl.className = "admin-photo-title";
+    titleEl.textContent = item.title || item.category || "Project Photo";
+
+    const metaEl = document.createElement("div");
+    metaEl.className = "admin-photo-meta";
+    metaEl.textContent = item.createdAt || "";
+
+    const actions = document.createElement("div");
+    actions.className = "admin-photo-actions";
+
+    const viewBtn = document.createElement("button");
+    viewBtn.type = "button";
+    viewBtn.className = "btn btn-outline btn-sm";
+    viewBtn.textContent = "🔍 View Large";
+    viewBtn.addEventListener("click", () => openLightbox(galleryItems, index));
+
+    const delBtn = document.createElement("button");
+    delBtn.type = "button";
+    delBtn.className = "btn btn-danger btn-sm";
+    delBtn.textContent = "🗑️ Delete";
+    let armed = false;
+    delBtn.addEventListener("click", async () => {
+      if(!armed){
+        armed = true;
+        delBtn.textContent = "Confirm?";
+        setTimeout(() => {
+          armed = false;
+          if(delBtn.isConnected) delBtn.textContent = "🗑️ Delete";
+        }, 3000);
+        return;
+      }
+      await deleteGalleryItem(item.id);
+    });
+
+    actions.appendChild(viewBtn);
+    actions.appendChild(delBtn);
+
+    body.appendChild(titleEl);
+    body.appendChild(metaEl);
+    body.appendChild(actions);
+
+    card.appendChild(thumb);
+    card.appendChild(body);
+    grid.appendChild(card);
+  });
+}
+
+async function deleteGalleryItem(id){
+  if(!adminToken){
+    showToast("Please log in to delete images.", true);
+    return;
+  }
+  try{
+    const res = await fetch("/api/gallery/" + encodeURIComponent(id), {
+      method: "DELETE",
+      headers: { "Authorization": "Bearer " + adminToken }
+    });
+    const data = await res.json();
+    if(res.status === 401){
+      handleSessionExpired();
+      return;
+    }
+    if(!res.ok){
+      showToast(data.error || "Could not delete image.", true);
+      return;
+    }
+    galleryItems = Array.isArray(data.items) ? data.items : galleryItems.filter(g => g.id !== id);
+    renderPublicGallery();
+    renderAdminGallery();
+    showToast("Photo removed from gallery.");
+  }catch(err){
+    showToast("Network error while deleting image.", true);
+  }
+}
+
+/* ===================== IMAGE LIGHTBOX ===================== */
+function openLightbox(list, startIndex){
+  if(!Array.isArray(list) || list.length === 0) return;
+  lightboxImages = list;
+  lightboxIndex = Math.max(0, Math.min(startIndex, list.length - 1));
+  updateLightboxView();
+  document.getElementById("imageLightbox").classList.add("open");
+}
+
+function updateLightboxView(){
+  const item = lightboxImages[lightboxIndex];
+  if(!item) return;
+
+  const img = document.getElementById("lightboxImg");
+  img.classList.remove("zoomed");
+  document.getElementById("lightboxZoomBtn").textContent = "🔍 Zoom In";
+
+  if(isSafeImageSrc(item.url)){
+    img.src = item.url;
+    img.alt = item.title || item.category || "Large project view";
+  }
+
+  document.getElementById("lightboxTitle").textContent = item.title || item.category || "Project Photo";
+  const parts = [];
+  if(item.category) parts.push(item.category);
+  if(item.createdAt) parts.push(item.createdAt);
+  parts.push((lightboxIndex + 1) + " / " + lightboxImages.length);
+  document.getElementById("lightboxMeta").textContent = parts.join(" • ");
+
+  const showNav = lightboxImages.length > 1;
+  document.getElementById("lightboxPrevBtn").style.display = showNav ? "grid" : "none";
+  document.getElementById("lightboxNextBtn").style.display = showNav ? "grid" : "none";
+}
+
+function closeLightbox(){
+  document.getElementById("imageLightbox").classList.remove("open");
+}
+
+document.getElementById("lightboxCloseBtn").addEventListener("click", closeLightbox);
+document.getElementById("imageLightbox").addEventListener("click", (e) => {
+  if(e.target === document.getElementById("imageLightbox")) closeLightbox();
+});
+document.getElementById("lightboxPrevBtn").addEventListener("click", () => {
+  if(lightboxImages.length < 2) return;
+  lightboxIndex = (lightboxIndex - 1 + lightboxImages.length) % lightboxImages.length;
+  updateLightboxView();
+});
+document.getElementById("lightboxNextBtn").addEventListener("click", () => {
+  if(lightboxImages.length < 2) return;
+  lightboxIndex = (lightboxIndex + 1) % lightboxImages.length;
+  updateLightboxView();
+});
+document.getElementById("lightboxZoomBtn").addEventListener("click", () => {
+  const img = document.getElementById("lightboxImg");
+  const isZoomed = img.classList.toggle("zoomed");
+  document.getElementById("lightboxZoomBtn").textContent = isZoomed ? "🔎 Reset Zoom" : "🔍 Zoom In";
+});
+document.getElementById("lightboxImg").addEventListener("click", () => {
+  const img = document.getElementById("lightboxImg");
+  const isZoomed = img.classList.toggle("zoomed");
+  document.getElementById("lightboxZoomBtn").textContent = isZoomed ? "🔎 Reset Zoom" : "🔍 Zoom In";
+});
+
+document.addEventListener("keydown", (e) => {
+  const lb = document.getElementById("imageLightbox");
+  if(lb.classList.contains("open")){
+    if(e.key === "Escape") closeLightbox();
+    if(e.key === "ArrowLeft") document.getElementById("lightboxPrevBtn").click();
+    if(e.key === "ArrowRight") document.getElementById("lightboxNextBtn").click();
+  }
+  const cam = document.getElementById("cameraModal");
+  if(cam.classList.contains("open") && e.key === "Escape"){
+    closeCameraModal();
+  }
+});
+
+/* ===================== CAMERA PROMPT & PROJECT UPLOAD ===================== */
+function compressImageToDataUrl(sourceEl, srcWidth, srcHeight){
+  const maxDim = 1600;
+  let targetW = srcWidth;
+  let targetH = srcHeight;
+  if(targetW > maxDim || targetH > maxDim){
+    if(targetW >= targetH){
+      targetH = Math.round((targetH * maxDim) / targetW);
+      targetW = maxDim;
+    } else {
+      targetW = Math.round((targetW * maxDim) / targetH);
+      targetH = maxDim;
+    }
+  }
+  const canvas = document.createElement("canvas");
+  canvas.width = targetW;
+  canvas.height = targetH;
+  const ctx = canvas.getContext("2d");
+  ctx.drawImage(sourceEl, 0, 0, targetW, targetH);
+  return canvas.toDataURL("image/jpeg", 0.88);
+}
+
+function setPendingUploadImage(dataUrl){
+  pendingImageDataUrl = dataUrl;
+  const previewImg = document.getElementById("uploadPreviewImg");
+  previewImg.src = dataUrl;
+  document.getElementById("uploadPreviewWrap").classList.add("show");
+  const titleInput = document.getElementById("projectTitleInput");
+  if(!titleInput.value.trim()){
+    titleInput.focus();
+  }
+}
+
+function clearPendingUpload(){
+  pendingImageDataUrl = null;
+  document.getElementById("uploadPreviewImg").removeAttribute("src");
+  document.getElementById("uploadPreviewWrap").classList.remove("show");
+  document.getElementById("projectTitleInput").value = "";
+  document.getElementById("cameraFileInput").value = "";
+}
+
+function stopCameraStream(){
+  if(cameraStream){
+    cameraStream.getTracks().forEach((t) => t.stop());
+    cameraStream = null;
+  }
+  const video = document.getElementById("cameraVideo");
+  video.srcObject = null;
+}
+
+async function startCamera(){
+  stopCameraStream();
+  const video = document.getElementById("cameraVideo");
+  const errBox = document.getElementById("cameraErrorMsg");
+  const errText = document.getElementById("cameraErrorText");
+  const captureBtn = document.getElementById("capturePhotoBtn");
+
+  errBox.classList.remove("show");
+  video.style.display = "block";
+  captureBtn.disabled = false;
+
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    video.style.display = "none";
+    errText.textContent = "Live camera preview is not supported in this browser. Use the Device Camera / Photo Picker button below.";
+    errBox.classList.add("show");
+    captureBtn.disabled = true;
+    return;
+  }
+
+  try{
+    cameraStream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: { ideal: cameraFacingMode }, width: { ideal: 1280 }, height: { ideal: 960 } },
+      audio: false
+    });
+    video.srcObject = cameraStream;
+    await video.play();
+  }catch(err){
+    video.style.display = "none";
+    errText.textContent = "Could not access the camera (" + (err.name || "Permission denied") + "). You can still upload via the Device Camera / Photo Picker below.";
+    errBox.classList.add("show");
+    captureBtn.disabled = true;
+  }
+}
+
+function openCameraModal(){
+  document.getElementById("cameraModal").classList.add("open");
+  startCamera();
+}
+
+function closeCameraModal(){
+  stopCameraStream();
+  document.getElementById("cameraModal").classList.remove("open");
+}
+
+document.getElementById("openCameraBtn").addEventListener("click", openCameraModal);
+document.getElementById("closeCameraBtn").addEventListener("click", closeCameraModal);
+document.getElementById("cancelCameraBtn").addEventListener("click", closeCameraModal);
+document.getElementById("cameraModal").addEventListener("click", (e) => {
+  if(e.target === document.getElementById("cameraModal")) closeCameraModal();
+});
+
+document.getElementById("switchCameraBtn").addEventListener("click", () => {
+  cameraFacingMode = cameraFacingMode === "environment" ? "user" : "environment";
+  startCamera();
+});
+
+document.getElementById("capturePhotoBtn").addEventListener("click", () => {
+  const video = document.getElementById("cameraVideo");
+  if(!video.videoWidth || !video.videoHeight){
+    showToast("Camera is still initializing. Please wait a second.", true);
+    return;
+  }
+  const dataUrl = compressImageToDataUrl(video, video.videoWidth, video.videoHeight);
+  closeCameraModal();
+  setPendingUploadImage(dataUrl);
+  showToast("Photo captured! Add a title and save to gallery.");
+});
+
+document.getElementById("cameraFallbackPickerBtn").addEventListener("click", () => {
+  closeCameraModal();
+  document.getElementById("cameraFileInput").click();
+});
+
+document.getElementById("triggerCameraFileBtn").addEventListener("click", () => {
+  document.getElementById("cameraFileInput").click();
+});
+
+document.getElementById("cameraFileInput").addEventListener("change", (e) => {
+  const file = e.target.files && e.target.files[0];
+  if(!file) return;
+  if(!file.type.startsWith("image/")){
+    showToast("Please select an image file (JPG, PNG, or WebP).", true);
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      const dataUrl = compressImageToDataUrl(img, img.naturalWidth, img.naturalHeight);
+      setPendingUploadImage(dataUrl);
+    };
+    img.onerror = () => showToast("Could not read that image file.", true);
+    img.src = String(reader.result || "");
+  };
+  reader.readAsDataURL(file);
+});
+
+document.getElementById("uploadPreviewThumb").addEventListener("click", () => {
+  if(!pendingImageDataUrl) return;
+  openLightbox([{
+    title: document.getElementById("projectTitleInput").value.trim() || "New Project Preview",
+    category: document.getElementById("projectCategorySelect").value,
+    url: pendingImageDataUrl,
+    createdAt: "Unsaved Preview"
+  }], 0);
+});
+
+document.getElementById("previewLargeBtn").addEventListener("click", () => {
+  document.getElementById("uploadPreviewThumb").click();
+});
+
+document.getElementById("clearUploadBtn").addEventListener("click", clearPendingUpload);
+
+document.getElementById("saveUploadBtn").addEventListener("click", async () => {
+  if(!pendingImageDataUrl){
+    showToast("Please capture or choose a photo first.", true);
+    return;
+  }
+  if(!adminToken){
+    showToast("Please log in again to upload.", true);
+    return;
+  }
+  const btn = document.getElementById("saveUploadBtn");
+  const title = document.getElementById("projectTitleInput").value.trim() || "Custom Woodwork Project";
+  const category = document.getElementById("projectCategorySelect").value;
+
+  btn.disabled = true;
+  btn.textContent = "Uploading...";
+  try{
+    const res = await fetch("/api/gallery", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + adminToken
+      },
+      body: JSON.stringify({ title, category, imageDataUrl: pendingImageDataUrl })
+    });
+    const data = await res.json();
+    if(res.status === 401){
+      handleSessionExpired();
+      return;
+    }
+    if(!res.ok){
+      showToast(data.error || "Upload failed.", true);
+      return;
+    }
+    galleryItems = Array.isArray(data.items) ? data.items : [data.item, ...galleryItems];
+    renderPublicGallery();
+    renderAdminGallery();
+    clearPendingUpload();
+    showToast("Project photo added to gallery!");
+  }catch(err){
+    showToast("Network error while uploading photo.", true);
+  }finally{
+    btn.disabled = false;
+    btn.textContent = "💾 Save to Gallery";
+  }
+});
 
 /* ===================== BOOKING FORM ===================== */
 function getBookings(){
@@ -599,7 +1551,7 @@ function saveBooking(booking){
   localStorage.setItem(BOOKINGS_KEY, JSON.stringify(bookings));
 }
 
-function sendToWhatsApp(e){
+document.getElementById("bookingForm").addEventListener("submit", function(e){
   e.preventDefault();
 
   const name = document.getElementById("name").value.trim();
@@ -616,54 +1568,131 @@ function sendToWhatsApp(e){
               + "Work: " + work;
 
   const url = "https://wa.me/919801050312?text=" + encodeURIComponent(message);
-  window.open(url, "_blank");
+  const waBox = document.getElementById("waReadyBox");
+  const waLink = document.getElementById("waReadyLink");
+  const waMsg = document.getElementById("waReadyMsg");
+  waLink.href = url;
+  waMsg.textContent = "Booking saved for " + name + "! Tap below to send details on WhatsApp:";
+  waBox.classList.add("show");
+  showToast("Booking saved! Ready to send on WhatsApp.");
   e.target.reset();
+});
+
+/* ===================== ADMIN PANEL AUTH & NAVIGATION ===================== */
+function handleSessionExpired(){
+  adminToken = null;
+  showToast("Admin session expired. Please log in again.", true);
+  showAdminView();
 }
 
-/* ===================== ADMIN PANEL ===================== */
-function escapeHtml(str){
-  const div = document.createElement("div");
-  div.textContent = str || "";
-  return div.innerHTML;
-}
-
-function showAdminView(){
+async function showAdminView(){
   document.body.classList.add("admin-mode");
   document.getElementById("adminView").classList.add("active");
-  document.getElementById("loginBox").style.display = "block";
-  document.getElementById("adminBox").style.display = "none";
-  document.getElementById("adminPass").value = "";
-  document.getElementById("loginError").style.display = "none";
   window.scrollTo(0, 0);
+
+  if(adminToken){
+    document.getElementById("setupBox").style.display = "none";
+    document.getElementById("loginBox").style.display = "none";
+    document.getElementById("adminBox").style.display = "block";
+    renderAdminGallery();
+    renderBookings();
+    return;
+  }
+
+  document.getElementById("adminBox").style.display = "none";
+  document.getElementById("loginError").style.display = "none";
+  document.getElementById("setupError").style.display = "none";
+  document.getElementById("adminPass").value = "";
+
+  try{
+    const res = await fetch("/api/admin/status");
+    const status = await res.json();
+    if(status.needsSetup){
+      document.getElementById("setupBox").style.display = "block";
+      document.getElementById("loginBox").style.display = "none";
+    } else {
+      document.getElementById("setupBox").style.display = "none";
+      document.getElementById("loginBox").style.display = "block";
+    }
+  }catch(err){
+    document.getElementById("setupBox").style.display = "none";
+    document.getElementById("loginBox").style.display = "block";
+  }
 }
 
 function hideAdminView(){
+  closeCameraModal();
   document.body.classList.remove("admin-mode");
   document.getElementById("adminView").classList.remove("active");
 }
 
+function switchAdminTab(tabName){
+  document.querySelectorAll(".admin-tab").forEach((btn) => {
+    btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
+  });
+  document.getElementById("panelGallery").classList.toggle("active", tabName === "gallery");
+  document.getElementById("panelBookings").classList.toggle("active", tabName === "bookings");
+  if(tabName === "bookings") renderBookings();
+  if(tabName === "gallery") renderAdminGallery();
+}
+
+document.querySelectorAll(".admin-tab").forEach((btn) => {
+  btn.addEventListener("click", () => switchAdminTab(btn.getAttribute("data-tab")));
+});
+
 function renderBookings(){
   const bookings = getBookings();
-  document.getElementById("count").textContent = bookings.length;
+  document.getElementById("count").textContent = String(bookings.length);
   const list = document.getElementById("bookingList");
+  list.textContent = "";
 
   if(bookings.length === 0){
-    list.innerHTML = '<div class="empty">No bookings yet.</div>';
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = "No bookings yet.";
+    list.appendChild(empty);
     return;
   }
 
-  list.innerHTML = bookings.map((b, i) => `
-    <div class="booking-item">
-      <div class="info">
-        <h4>${escapeHtml(b.name)}</h4>
-        <p>📞 ${escapeHtml(b.phone)}</p>
-        <p>📍 ${escapeHtml(b.address)}</p>
-        <p>🛠️ ${escapeHtml(b.work)}</p>
-        <div class="meta">${escapeHtml(b.time || "")}</div>
-      </div>
-      <button class="del-btn" onclick="deleteBooking(${i})">🗑️ Delete</button>
-    </div>
-  `).join("");
+  bookings.forEach((b, i) => {
+    const row = document.createElement("div");
+    row.className = "booking-item";
+
+    const info = document.createElement("div");
+    info.className = "info";
+
+    const h4 = document.createElement("h4");
+    h4.textContent = b.name || "";
+
+    const pPhone = document.createElement("p");
+    pPhone.textContent = "📞 " + (b.phone || "");
+
+    const pAddr = document.createElement("p");
+    pAddr.textContent = "📍 " + (b.address || "");
+
+    const pWork = document.createElement("p");
+    pWork.textContent = "🛠️ " + (b.work || "");
+
+    const meta = document.createElement("div");
+    meta.className = "meta";
+    meta.textContent = b.time || "";
+
+    info.appendChild(h4);
+    info.appendChild(pPhone);
+    info.appendChild(pAddr);
+    info.appendChild(pWork);
+    info.appendChild(meta);
+
+    const delBtn = document.createElement("button");
+    delBtn.type = "button";
+    delBtn.className = "del-btn";
+    delBtn.textContent = "🗑️ Delete";
+    delBtn.addEventListener("click", () => deleteBooking(i));
+
+    row.appendChild(info);
+    row.appendChild(delBtn);
+    list.appendChild(row);
+  });
 }
 
 function deleteBooking(index){
@@ -675,7 +1704,10 @@ function deleteBooking(index){
 
 function exportBookings(){
   const bookings = getBookings();
-  if(bookings.length === 0){ alert("No bookings to export."); return; }
+  if(bookings.length === 0){
+    showToast("No bookings to export.", true);
+    return;
+  }
 
   let csv = "Name,Phone,Address,Work,Time\n";
   bookings.forEach(b => {
@@ -696,25 +1728,552 @@ document.getElementById("adminLinkBtn").addEventListener("click", function(e){
   showAdminView();
 });
 
-document.getElementById("backToSiteBtn").addEventListener("click", function(e){
-  e.preventDefault();
-  hideAdminView();
+document.querySelectorAll(".backToSiteBtn").forEach((el) => {
+  el.addEventListener("click", function(e){
+    e.preventDefault();
+    hideAdminView();
+  });
 });
 
-document.querySelector("#loginBox form").addEventListener("submit", function(e){
+document.getElementById("viewSiteBtn").addEventListener("click", hideAdminView);
+
+document.getElementById("adminSetupForm").addEventListener("submit", async function(e){
+  e.preventDefault();
+  const pass = document.getElementById("setupPass").value;
+  const confirmPass = document.getElementById("setupPassConfirm").value;
+  const errEl = document.getElementById("setupError");
+  errEl.style.display = "none";
+
+  if(pass !== confirmPass){
+    errEl.textContent = "Passwords do not match.";
+    errEl.style.display = "block";
+    return;
+  }
+
+  const btn = document.getElementById("setupSubmitBtn");
+  btn.disabled = true;
+  try{
+    const res = await fetch("/api/admin/setup", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ password: pass })
+    });
+    const data = await res.json();
+    if(!res.ok){
+      errEl.textContent = data.error || "Could not set password.";
+      errEl.style.display = "block";
+      return;
+    }
+    adminToken = data.token;
+    document.getElementById("setupBox").style.display = "none";
+    document.getElementById("adminBox").style.display = "block";
+    renderAdminGallery();
+    renderBookings();
+    showToast("Admin password saved!");
+  }catch(err){
+    errEl.textContent = "Network error. Please try again.";
+    errEl.style.display = "block";
+  }finally{
+    btn.disabled = false;
+  }
+});
+
+document.getElementById("adminLoginForm").addEventListener("submit", async function(e){
   e.preventDefault();
   const pass = document.getElementById("adminPass").value;
-  if(pass === ADMIN_PASSWORD){
+  const errEl = document.getElementById("loginError");
+  errEl.style.display = "none";
+
+  const btn = document.getElementById("loginSubmitBtn");
+  btn.disabled = true;
+  try{
+    const res = await fetch("/api/admin/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ password: pass })
+    });
+    const data = await res.json();
+    if(data.needsSetup){
+      showAdminView();
+      return;
+    }
+    if(!res.ok){
+      errEl.textContent = data.error || "Wrong password. Try again.";
+      errEl.style.display = "block";
+      return;
+    }
+    adminToken = data.token;
     document.getElementById("loginBox").style.display = "none";
     document.getElementById("adminBox").style.display = "block";
+    renderAdminGallery();
     renderBookings();
-  } else {
-    document.getElementById("loginError").style.display = "block";
+  }catch(err){
+    errEl.textContent = "Could not connect to server.";
+    errEl.style.display = "block";
+  }finally{
+    btn.disabled = false;
   }
 });
 
 document.getElementById("exportBtn").addEventListener("click", exportBookings);
-document.getElementById("logoutBtn").addEventListener("click", hideAdminView);
+document.getElementById("logoutBtn").addEventListener("click", async () => {
+  if(adminToken){
+    try{
+      await fetch("/api/admin/logout", {
+        method: "POST",
+        headers: { "Authorization": "Bearer " + adminToken }
+      });
+    }catch(e){ /* ignore network error on logout */ }
+  }
+  adminToken = null;
+  hideAdminView();
+  showToast("Logged out of Admin Dashboard.");
+});
+
+/* ===================== INTERACTIVE GOOGLE MAP (MAPS JS API + PLACES API NEW) ===================== */
+let gMap = null;
+let gInfoWindow = null;
+let gMarkers = [];
+let workshopPlace = null;
+
+function isQuotaError(err){
+  const msg = String(err && (err.message || err.status || err) || "");
+  return msg.includes("OVER_QUERY_LIMIT") || msg.includes("RESOURCE_EXHAUSTED") || msg.includes("429") || msg.includes("QuotaExceeded");
+}
+
+function loadMapsJsBootstrap(apiKey){
+  if(window.google && window.google.maps && window.google.maps.importLibrary){
+    return;
+  }
+  (g=>{var h,a,k,p="The Google Maps JavaScript API",c="google",l="importLibrary",q="__ib__",m=document,b=window;b=b[c]||(b[c]={});var d=b.maps||(b.maps={}),r=new Set,e=new URLSearchParams,u=()=>h||(h=new Promise(async(f,n)=>{await (a=m.createElement("script"));e.set("libraries",[...r]+"");for(k in g)e.set(k.replace(/[A-Z]/g,t=>"_"+t[0].toLowerCase()),g[k]);e.set("callback",c+".maps."+q);a.src=`https://maps.${c}apis.com/maps/api/js?`+e;d[q]=f;a.onerror=()=>h=n(Error(p+" could not load."));a.nonce=m.querySelector("script[nonce]")?.nonce||"";m.head.append(a)}));d[l]?console.warn(p+" only loads once. Ignoring:",g):d[l]=(f,...n)=>r.add(f)&&u().then(()=>d[l](f,...n))})({
+    key: apiKey,
+    v: "weekly",
+    language: "en",
+    region: "IN"
+  });
+}
+
+function clearMapMarkers(){
+  gMarkers.forEach((m) => { m.map = null; });
+  gMarkers = [];
+}
+
+function buildInfoContent(title, address, mapsUri){
+  const wrap = document.createElement("div");
+  wrap.style.maxWidth = "240px";
+  wrap.style.fontFamily = "inherit";
+
+  const strong = document.createElement("strong");
+  strong.style.display = "block";
+  strong.style.color = "#0f3d2e";
+  strong.style.marginBottom = "4px";
+  strong.textContent = title;
+  wrap.appendChild(strong);
+
+  if(address){
+    const p = document.createElement("div");
+    p.style.fontSize = "13px";
+    p.style.color = "#4a5b52";
+    p.style.marginBottom = "6px";
+    p.textContent = address;
+    wrap.appendChild(p);
+  }
+
+  if(mapsUri && isSafeHttpUrl(mapsUri)){
+    const a = document.createElement("a");
+    a.href = mapsUri;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.style.color = "#1f6f4a";
+    a.style.fontWeight = "600";
+    a.style.fontSize = "13px";
+    a.style.textDecoration = "underline";
+    a.textContent = "Directions on Google Maps ↗";
+    wrap.appendChild(a);
+  }
+  return wrap;
+}
+
+async function renderWorkshopMarker(){
+  if(!gMap || !workshopPlace || !workshopPlace.location) return;
+  const { AdvancedMarkerElement, PinElement } = await google.maps.importLibrary("marker");
+
+  clearMapMarkers();
+
+  const pin = new PinElement({
+    background: "#1f6f4a",
+    borderColor: "#0f3d2e",
+    glyphColor: "#f4b53f",
+    glyphText: "S"
+  });
+
+  const marker = new AdvancedMarkerElement({
+    map: gMap,
+    position: workshopPlace.location,
+    title: "Sharma ji Carpentry Works",
+    content: pin
+  });
+
+  const infoContent = buildInfoContent(
+    "Sharma ji Carpentry Works",
+    workshopPlace.formattedAddress || "Tetahali, Barharia, Siwan, Bihar 841232",
+    workshopPlace.googleMapsURI || "https://www.google.com/maps/search/?api=1&query=Shree+Mishri+Sharma+Niwas,+Tetahali,+Bihar+841232"
+  );
+
+  marker.addListener("click", () => {
+    gInfoWindow.setContent(infoContent);
+    gInfoWindow.open({ map: gMap, anchor: marker });
+  });
+
+  gMarkers.push(marker);
+  gMap.setCenter(workshopPlace.location);
+  gMap.setZoom(14);
+  gInfoWindow.setContent(infoContent);
+  gInfoWindow.open({ map: gMap, anchor: marker });
+}
+
+async function initInteractiveMap(){
+  const statusEl = document.getElementById("mapStatusText");
+  const mapEl = document.getElementById("interactiveMap");
+
+  try{
+    const cfgRes = await fetch("/api/config");
+    const cfg = await cfgRes.json();
+    if(!cfg.googleMapsApiKey){
+      statusEl.textContent = "Google Maps API key is not configured yet.";
+      return;
+    }
+
+    loadMapsJsBootstrap(cfg.googleMapsApiKey);
+
+    const [{ Map, InfoWindow }, { Place }] = await Promise.all([
+      google.maps.importLibrary("maps"),
+      google.maps.importLibrary("places")
+    ]);
+
+    // Resolve workshop coordinates dynamically from Google Maps Platform Places API (New)
+    let places = [];
+    try{
+      const primary = await Place.searchByText({
+        textQuery: "Shree Mishri Sharma Niwas, Tetahali, Bihar 841232",
+        fields: ["displayName", "location", "formattedAddress", "googleMapsURI"],
+        language: "en",
+        region: "IN",
+        maxResultCount: 1,
+        internalUsageAttributionIds: [GMP_ATTRIBUTION_ID]
+      });
+      places = primary.places || [];
+    }catch(searchErr){
+      if(isQuotaError(searchErr)){
+        window.dispatchEvent(new CustomEvent("gmp-quota-exceeded"));
+      }
+      throw searchErr;
+    }
+
+    if(places.length === 0){
+      const fallback = await Place.searchByText({
+        textQuery: "Tetahali, Barharia, Siwan, Bihar, India",
+        fields: ["displayName", "location", "formattedAddress", "googleMapsURI"],
+        language: "en",
+        region: "IN",
+        maxResultCount: 1,
+        internalUsageAttributionIds: [GMP_ATTRIBUTION_ID]
+      });
+      places = fallback.places || [];
+    }
+
+    workshopPlace = places[0] || null;
+    if(!workshopPlace || !workshopPlace.location){
+      statusEl.textContent = "Could not resolve workshop location on Google Maps.";
+      return;
+    }
+
+    gMap = new Map(mapEl, {
+      center: workshopPlace.location,
+      zoom: 14,
+      mapId: "DEMO_MAP_ID",
+      gestureHandling: "cooperative",
+      internalUsageAttributionIds: [GMP_ATTRIBUTION_ID]
+    });
+
+    gInfoWindow = new InfoWindow();
+    await renderWorkshopMarker();
+
+    statusEl.textContent = "Workshop: " + (workshopPlace.formattedAddress || "Tetahali, Barharia, Siwan, Bihar");
+    if(workshopPlace.googleMapsURI && isSafeHttpUrl(workshopPlace.googleMapsURI)){
+      document.getElementById("openInMapsLink").href = workshopPlace.googleMapsURI;
+    }
+  }catch(err){
+    console.warn("Interactive map init error:", err);
+    if(isQuotaError(err)){
+      window.dispatchEvent(new CustomEvent("gmp-quota-exceeded"));
+    }
+    statusEl.textContent = "Unable to load interactive map right now. Use the Google Maps link on the right.";
+  }
+}
+
+async function searchPlacesOnMap(query){
+  const trimmed = query.trim();
+  if(!trimmed) return;
+  if(!gMap){
+    showToast("Map is still loading. Please try again in a moment.", true);
+    return;
+  }
+
+  const statusEl = document.getElementById("mapStatusText");
+  statusEl.textContent = "Searching Google Maps for \"" + trimmed + "\"...";
+
+  try{
+    const [{ Place }, { AdvancedMarkerElement }, { LatLngBounds }] = await Promise.all([
+      google.maps.importLibrary("places"),
+      google.maps.importLibrary("marker"),
+      google.maps.importLibrary("core")
+    ]);
+
+    const request = {
+      textQuery: trimmed,
+      fields: ["displayName", "location", "formattedAddress", "googleMapsURI"],
+      language: "en",
+      region: "IN",
+      maxResultCount: 6,
+      internalUsageAttributionIds: [GMP_ATTRIBUTION_ID]
+    };
+    if(workshopPlace && workshopPlace.location){
+      request.locationBias = workshopPlace.location;
+    }
+
+    const { places } = await Place.searchByText(request);
+    if(!places || places.length === 0){
+      statusEl.textContent = "No matching places found for \"" + trimmed + "\".";
+      return;
+    }
+
+    clearMapMarkers();
+    const bounds = new LatLngBounds();
+
+    places.forEach((place) => {
+      if(!place.location) return;
+      const marker = new AdvancedMarkerElement({
+        map: gMap,
+        position: place.location,
+        title: place.displayName || "Place"
+      });
+      marker.addListener("click", () => {
+        const content = buildInfoContent(
+          place.displayName || "Place",
+          place.formattedAddress || "",
+          place.googleMapsURI || ""
+        );
+        gInfoWindow.setContent(content);
+        gInfoWindow.open({ map: gMap, anchor: marker });
+      });
+      gMarkers.push(marker);
+      bounds.extend(place.location);
+    });
+
+    if(places.length === 1 && places[0].location){
+      gMap.setCenter(places[0].location);
+      gMap.setZoom(15);
+    } else {
+      gMap.fitBounds(bounds);
+    }
+    statusEl.textContent = "Showing " + places.length + " place(s) for \"" + trimmed + "\".";
+  }catch(err){
+    if(isQuotaError(err)){
+      window.dispatchEvent(new CustomEvent("gmp-quota-exceeded"));
+    }
+    statusEl.textContent = "Unable to search places right now.";
+  }
+}
+
+document.getElementById("mapSearchBtn").addEventListener("click", () => {
+  searchPlacesOnMap(document.getElementById("mapSearchInput").value);
+});
+document.getElementById("mapSearchInput").addEventListener("keydown", (e) => {
+  if(e.key === "Enter"){
+    e.preventDefault();
+    searchPlacesOnMap(e.target.value);
+  }
+});
+document.getElementById("resetWorkshopBtn").addEventListener("click", () => {
+  document.getElementById("mapSearchInput").value = "";
+  renderWorkshopMarker();
+  if(workshopPlace){
+    document.getElementById("mapStatusText").textContent = "Workshop: " + (workshopPlace.formattedAddress || "Tetahali, Barharia, Siwan, Bihar");
+  }
+});
+document.getElementById("myLocationBtn").addEventListener("click", () => {
+  if(!navigator.geolocation){
+    showToast("Geolocation is not supported by your browser.", true);
+    return;
+  }
+  if(!gMap){
+    showToast("Map is still loading.", true);
+    return;
+  }
+  const statusEl = document.getElementById("mapStatusText");
+  statusEl.textContent = "Locating your position...";
+  navigator.geolocation.getCurrentPosition(
+    async (pos) => {
+      const userPos = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+      const { AdvancedMarkerElement, PinElement } = await google.maps.importLibrary("marker");
+      const pin = new PinElement({ background: "#2563eb", borderColor: "#1d4ed8", glyphColor: "#fff" });
+      const userMarker = new AdvancedMarkerElement({
+        map: gMap,
+        position: userPos,
+        title: "Your Location",
+        content: pin
+      });
+      gMarkers.push(userMarker);
+      gMap.panTo(userPos);
+      gMap.setZoom(14);
+      statusEl.textContent = "Centered on your current location.";
+    },
+    () => {
+      statusEl.textContent = "Location permission was not granted.";
+    },
+    { timeout: 8000 }
+  );
+});
+
+/* ===================== GOOGLE MAPS GROUNDING GUIDE (GEMINI-4-HYDROGEN) ===================== */
+function renderSafeMarkdownInto(container, markdownText){
+  container.textContent = "";
+  const lines = String(markdownText || "").split(/\r?\n/);
+  let currentUl = null;
+
+  function appendFormattedInline(parent, line){
+    const parts = line.split(/(\*\*[^*]+\*\*)/g);
+    parts.forEach((part) => {
+      if(part.startsWith("**") && part.endsWith("**") && part.length > 4){
+        const strong = document.createElement("strong");
+        strong.textContent = part.slice(2, -2);
+        parent.appendChild(strong);
+      } else if(part){
+        parent.appendChild(document.createTextNode(part));
+      }
+    });
+  }
+
+  lines.forEach((rawLine) => {
+    const line = rawLine.trim();
+    if(!line){
+      currentUl = null;
+      return;
+    }
+    if(line.startsWith("- ") || line.startsWith("* ")){
+      if(!currentUl){
+        currentUl = document.createElement("ul");
+        container.appendChild(currentUl);
+      }
+      const li = document.createElement("li");
+      appendFormattedInline(li, line.slice(2));
+      currentUl.appendChild(li);
+    } else {
+      currentUl = null;
+      const p = document.createElement("p");
+      appendFormattedInline(p, line.replace(/^#+\s*/, ""));
+      container.appendChild(p);
+    }
+  });
+}
+
+function getBrowserCoordsOptional(){
+  return new Promise((resolve) => {
+    if(!document.getElementById("useMyLocationCheck").checked || !navigator.geolocation){
+      return resolve(null);
+    }
+    navigator.geolocation.getCurrentPosition(
+      (pos) => resolve({ latitude: pos.coords.latitude, longitude: pos.coords.longitude }),
+      () => resolve(null),
+      { timeout: 5000 }
+    );
+  });
+}
+
+async function runMapsGroundingQuery(queryText){
+  const q = queryText.trim();
+  if(!q) return;
+
+  const btn = document.getElementById("mapsGroundingBtn");
+  const resultWrap = document.getElementById("mapsGroundingResult");
+  const textEl = document.getElementById("mapsGroundingText");
+  const sourcesWrap = document.getElementById("mapsGroundingSourcesWrap");
+  const sourcesEl = document.getElementById("mapsGroundingSources");
+
+  btn.disabled = true;
+  btn.textContent = "Checking Maps...";
+  resultWrap.classList.add("show");
+  textEl.textContent = "Fetching up-to-date Google Maps information...";
+  sourcesWrap.style.display = "none";
+  sourcesEl.textContent = "";
+
+  try{
+    const latLng = await getBrowserCoordsOptional();
+    const res = await fetch("/api/maps-grounding", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ query: q, latLng })
+    });
+    const data = await res.json();
+
+    if(!res.ok){
+      textEl.textContent = data.error || "Unable to fetch Google Maps data right now.";
+      return;
+    }
+
+    renderSafeMarkdownInto(textEl, data.text || "No details returned.");
+
+    const sources = Array.isArray(data.sources) ? data.sources : [];
+    if(sources.length > 0){
+      sources.forEach((src) => {
+        if(src.uri && isSafeHttpUrl(src.uri)){
+          const a = document.createElement("a");
+          a.className = "source-link";
+          a.href = src.uri;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.textContent = "📍 " + (src.title || "View on Google Maps") + " ↗";
+          sourcesEl.appendChild(a);
+        }
+        if(Array.isArray(src.reviewSnippets)){
+          src.reviewSnippets.forEach((snip) => {
+            if(snip.uri && isSafeHttpUrl(snip.uri)){
+              const r = document.createElement("a");
+              r.className = "source-link";
+              r.href = snip.uri;
+              r.target = "_blank";
+              r.rel = "noopener noreferrer";
+              r.textContent = "💬 " + (snip.title || "Review on Google Maps") + " ↗";
+              sourcesEl.appendChild(r);
+            }
+          });
+        }
+      });
+      if(sourcesEl.childNodes.length > 0){
+        sourcesWrap.style.display = "block";
+      }
+    }
+  }catch(err){
+    textEl.textContent = "Network error while contacting Google Maps guide.";
+  }finally{
+    btn.disabled = false;
+    btn.textContent = "Ask Maps Guide";
+  }
+}
+
+document.getElementById("mapsGroundingForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  runMapsGroundingQuery(document.getElementById("mapsGroundingInput").value);
+});
+
+document.querySelectorAll(".preset-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const q = btn.getAttribute("data-mg-query") || "";
+    document.getElementById("mapsGroundingInput").value = q;
+    runMapsGroundingQuery(q);
+  });
+});
 
 /* ===================== COPY UPI ID ===================== */
 function fallbackCopy(text){
@@ -742,17 +2301,18 @@ document.getElementById("copyUpiBtn").addEventListener("click", function(){
 
   function showCopied(){
     btn.textContent = "Copied!";
+    showToast("UPI ID copied: " + text);
     setTimeout(() => { btn.textContent = original; }, 1500);
   }
 
   if(navigator.clipboard && window.isSecureContext){
     navigator.clipboard.writeText(text).then(showCopied).catch(() => {
       if(fallbackCopy(text)) showCopied();
-      else alert("Could not copy automatically. UPI ID: " + text);
+      else showToast("UPI ID: " + text);
     });
   } else {
     if(fallbackCopy(text)) showCopied();
-    else alert("Could not copy automatically. UPI ID: " + text);
+    else showToast("UPI ID: " + text);
   }
 });
 
@@ -766,7 +2326,7 @@ const translations = {
     f_addr: "पता",
     f_work: "काम का विवरण",
     f_submit: "📲 सबमिट करें और व्हाट्सएप पर भेजें",
-    f_note: "आपका विवरण स्थानीय रूप से सेव होगा और व्हाट्सएप चैट अपने आप खुल जाएगी।",
+    f_note: "आपका विवरण स्थानीय रूप से सेव होगा और व्हाट्सएप लिंक तुरंत तैयार होगा।",
     pay_title: "यूपीआई भुगतान",
     pay_sub: "क्यूआर कोड स्कैन करें या नीचे दी गई यूपीआई आईडी पर भुगतान करें",
     pay_scan: "भुगतान के लिए स्कैन करें",
@@ -775,9 +2335,9 @@ const translations = {
     pay_note: "भुगतान के बाद, कृपया स्क्रीनशॉट व्हाट्सएप पर भेजें।",
     t_title: "ग्राहक क्या कहते हैं",
     t_sub: "क्षेत्र भर के परिवारों का भरोसा",
-    t1: "हमारे मुख्य दरवाजे पर शानदार काम! फिनिश क्वालिटी प्रीमियम है और समय पर डिलीवर हुआ।",
-    t2: "पूरी अलमारी बनवाई। उचित दाम, साफ काम। बहुत सुझाव देता हूं!",
-    t3: "शर्मा जी ने बिल्कुल वही समझा जो मुझे चाहिए था। किचन कैबिनेट सुंदर लगते हैं।",
+    t1: "\"हमारे मुख्य दरवाजे पर शानदार काम! फिनिश क्वालिटी प्रीमियम है और समय पर डिलीवर हुआ।\"",
+    t2: "\"पूरी अलमारी बनवाई। उचित दाम, साफ काम। बहुत सुझाव देता हूं!\"",
+    t3: "\"शर्मा जी ने बिल्कुल वही समझा जो मुझे चाहिए था। किचन कैबिनेट सुंदर लगते हैं।\"",
     c_title: "संपर्क करें",
     c_sub: "सभी दिन उपलब्ध, सुबह 8 - रात 8 बजे",
     c_call: "📞 कॉल करें",
@@ -786,6 +2346,9 @@ const translations = {
     c_hours: "🕒 समय",
     c_hrs_val: "सोम - रवि<br>सुबह 8:00 - रात 8:00",
     map_title: "मानचित्र पर हमें खोजें",
+    map_sub: "तेतहली, बरहरिया, सिवान के लिए इंटरैक्टिव वर्कशॉप मैप और लाइव Google Maps गाइड",
+    mg_title: "🗺️ स्थानीय क्षेत्र और रास्ता गाइड",
+    mg_sub: "तेतहली पहुंचने का रास्ता या बरहरिया और सिवान के नजदीकी बाजारों के बारे में पूछें।",
     footer_sub: "तेतहली, बरहरिया, सिवान में गुणवत्तापूर्ण लकड़ी का काम",
     rights: "सर्वाधिकार सुरक्षित।",
     admin_link: "🔐 एडमिन पैनल",
@@ -811,7 +2374,7 @@ const translations = {
     s6_t: "होम इंटीरियर",
     s6_d: "संपूर्ण घर की लकड़ी की इंटीरियर और फॉल्स सीलिंग सेवाएं।",
     gallery_title: "हमारी काम की गैलरी",
-    gallery_sub: "हाल की परियोजनाओं की एक झलक",
+    gallery_sub: "हाल की परियोजनाओं की एक झलक — बड़ा देखने के लिए किसी भी फोटो पर टैप करें",
     gallery_more: "📷 और फोटो देखें",
     g_tag_almirah: "अलमारी",
     g_tag_loft: "लॉफ्ट स्टोरेज",
@@ -838,11 +2401,14 @@ function toggleLanguage(){
     }
   });
   document.getElementById("langBtn").textContent = currentLang === "en" ? "हिंदी" : "English";
+  renderPublicGallery();
 }
 
 document.getElementById("langBtn").addEventListener("click", toggleLanguage);
 
-/* ===================== FOOTER YEAR ===================== */
-document.getElementById("year").textContent = new Date().getFullYear();
+/* ===================== INIT ===================== */
+document.getElementById("year").textContent = String(new Date().getFullYear());
+loadGallery();
+initInteractiveMap();
 </script>
 </body></html>
