@@ -407,10 +407,39 @@ footer a{color:var(--accent)}
   width:100%;aspect-ratio:4/3;border-radius:10px;overflow:hidden;
   border:1px solid var(--line);background:#f3f7f4;position:relative;cursor:pointer;
 }
-.upload-preview-thumb img{width:100%;height:100%;object-fit:cover}
+.upload-preview-thumb img{width:100%;height:100%;object-fit:cover;transition:filter .18s ease}
 .upload-fields{display:grid;gap:12px}
 .upload-fields-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .upload-submit-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.filter-section{
+  background:#f7fbf8;border:1px solid var(--line);border-radius:10px;padding:12px;
+  display:grid;gap:10px;
+}
+.filter-section-head{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.filter-section-head span{font-weight:700;font-size:.86rem;color:var(--green-900)}
+.filter-reset-link{
+  background:none;color:var(--green-700);font-size:.8rem;font-weight:700;
+  padding:2px 6px;border-radius:6px;
+}
+.filter-reset-link:hover{background:var(--green-50);text-decoration:underline}
+.filter-presets{display:flex;gap:6px;flex-wrap:wrap}
+.filter-btn{
+  padding:6px 11px;border-radius:8px;font-size:.8rem;font-weight:600;
+  background:#fff;color:var(--green-900);border:1px solid var(--line);
+  transition:all .15s ease;
+}
+.filter-btn:hover{border-color:var(--green-500);background:var(--green-50)}
+.filter-btn.active{background:var(--green-700);color:#fff;border-color:var(--green-700)}
+.filter-sliders{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.filter-slider-group label{
+  display:flex;justify-content:space-between;font-size:.78rem;
+  color:var(--muted);margin-bottom:4px;font-weight:600;
+}
+.filter-slider-group input[type="range"]{
+  width:100%;padding:0;border:none;background:transparent;accent-color:var(--green-600);
+}
 
 /* Admin Gallery Grid */
 .admin-gallery-grid{
@@ -932,6 +961,31 @@ body.admin-mode .floating{display:none}
                 </select>
               </div>
             </div>
+            <div class="filter-section" id="uploadFilterSection">
+              <div class="filter-section-head">
+                <span>🎨 Image Filter</span>
+                <button type="button" class="filter-reset-link" id="resetFilterBtn">Reset</button>
+              </div>
+              <div class="filter-presets" id="filterPresets">
+                <button type="button" class="filter-btn active" data-filter-preset="none">Original</button>
+                <button type="button" class="filter-btn" data-filter-preset="bw">Black &amp; White</button>
+                <button type="button" class="filter-btn" data-filter-preset="vintage">Vintage</button>
+                <button type="button" class="filter-btn" data-filter-preset="warm">Warm Wood</button>
+                <button type="button" class="filter-btn" data-filter-preset="vivid">Vivid Polish</button>
+                <button type="button" class="filter-btn" data-filter-preset="cool">Cool Studio</button>
+                <button type="button" class="filter-btn" data-filter-preset="dramatic">High Contrast</button>
+              </div>
+              <div class="filter-sliders">
+                <div class="filter-slider-group">
+                  <label for="filterBrightness"><span>Brightness</span><span id="filterBrightnessVal">100%</span></label>
+                  <input type="range" id="filterBrightness" min="60" max="150" value="100">
+                </div>
+                <div class="filter-slider-group">
+                  <label for="filterContrast"><span>Contrast</span><span id="filterContrastVal">100%</span></label>
+                  <input type="range" id="filterContrast" min="60" max="160" value="100">
+                </div>
+              </div>
+            </div>
             <div class="upload-submit-row">
               <button type="button" class="btn btn-primary" id="saveUploadBtn">💾 Save to Gallery</button>
               <button type="button" class="btn btn-outline" id="previewLargeBtn">🔍 View Larger</button>
@@ -1352,8 +1406,85 @@ function compressImageToDataUrl(sourceEl, srcWidth, srcHeight){
   return canvas.toDataURL("image/jpeg", 0.88);
 }
 
+const IMAGE_FILTER_PRESETS = {
+  none: "",
+  bw: "grayscale(100%) contrast(108%)",
+  vintage: "sepia(55%) contrast(95%) brightness(102%) saturate(85%)",
+  warm: "sepia(22%) saturate(130%) contrast(106%) brightness(102%)",
+  vivid: "contrast(114%) saturate(128%) brightness(104%)",
+  cool: "contrast(105%) brightness(103%) saturate(92%) hue-rotate(-8deg)",
+  dramatic: "contrast(135%) brightness(102%)"
+};
+
+let activeFilterPreset = "none";
+
+function getActiveCssFilter(){
+  const parts = [];
+  const presetCss = IMAGE_FILTER_PRESETS[activeFilterPreset] || "";
+  if(presetCss) parts.push(presetCss);
+
+  const bright = Number(document.getElementById("filterBrightness").value) || 100;
+  const contrast = Number(document.getElementById("filterContrast").value) || 100;
+  if(bright !== 100) parts.push("brightness(" + bright + "%)");
+  if(contrast !== 100) parts.push("contrast(" + contrast + "%)");
+
+  return parts.length ? parts.join(" ") : "none";
+}
+
+function applyPreviewFilter(){
+  const cssFilter = getActiveCssFilter();
+  document.getElementById("uploadPreviewImg").style.filter = cssFilter;
+  document.getElementById("filterBrightnessVal").textContent = document.getElementById("filterBrightness").value + "%";
+  document.getElementById("filterContrastVal").textContent = document.getElementById("filterContrast").value + "%";
+  document.querySelectorAll("#filterPresets .filter-btn").forEach((btn) => {
+    btn.classList.toggle("active", btn.getAttribute("data-filter-preset") === activeFilterPreset);
+  });
+}
+
+function resetUploadFilter(){
+  activeFilterPreset = "none";
+  document.getElementById("filterBrightness").value = "100";
+  document.getElementById("filterContrast").value = "100";
+  applyPreviewFilter();
+}
+
+function bakeFilteredImageDataUrl(dataUrl, cssFilter){
+  if(!cssFilter || cssFilter === "none"){
+    return Promise.resolve(dataUrl);
+  }
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      try{
+        const canvas = document.createElement("canvas");
+        canvas.width = img.naturalWidth;
+        canvas.height = img.naturalHeight;
+        const ctx = canvas.getContext("2d");
+        ctx.filter = cssFilter;
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL("image/jpeg", 0.88));
+      }catch(err){
+        reject(err);
+      }
+    };
+    img.onerror = () => reject(new Error("Could not process filtered image"));
+    img.src = dataUrl;
+  });
+}
+
+document.querySelectorAll("#filterPresets .filter-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    activeFilterPreset = btn.getAttribute("data-filter-preset") || "none";
+    applyPreviewFilter();
+  });
+});
+document.getElementById("filterBrightness").addEventListener("input", applyPreviewFilter);
+document.getElementById("filterContrast").addEventListener("input", applyPreviewFilter);
+document.getElementById("resetFilterBtn").addEventListener("click", resetUploadFilter);
+
 function setPendingUploadImage(dataUrl){
   pendingImageDataUrl = dataUrl;
+  resetUploadFilter();
   const previewImg = document.getElementById("uploadPreviewImg");
   previewImg.src = dataUrl;
   document.getElementById("uploadPreviewWrap").classList.add("show");
@@ -1365,6 +1496,7 @@ function setPendingUploadImage(dataUrl){
 
 function clearPendingUpload(){
   pendingImageDataUrl = null;
+  resetUploadFilter();
   document.getElementById("uploadPreviewImg").removeAttribute("src");
   document.getElementById("uploadPreviewWrap").classList.remove("show");
   document.getElementById("projectTitleInput").value = "";
@@ -1477,13 +1609,20 @@ document.getElementById("cameraFileInput").addEventListener("change", (e) => {
   reader.readAsDataURL(file);
 });
 
-document.getElementById("uploadPreviewThumb").addEventListener("click", () => {
+document.getElementById("uploadPreviewThumb").addEventListener("click", async () => {
   if(!pendingImageDataUrl) return;
+  const cssFilter = getActiveCssFilter();
+  let previewUrl = pendingImageDataUrl;
+  try{
+    previewUrl = await bakeFilteredImageDataUrl(pendingImageDataUrl, cssFilter);
+  }catch(e){
+    previewUrl = pendingImageDataUrl;
+  }
   openLightbox([{
     title: document.getElementById("projectTitleInput").value.trim() || "New Project Preview",
     category: document.getElementById("projectCategorySelect").value,
-    url: pendingImageDataUrl,
-    createdAt: "Unsaved Preview"
+    url: previewUrl,
+    createdAt: cssFilter === "none" ? "Unsaved Preview" : "Unsaved Preview (Filtered)"
   }], 0);
 });
 
@@ -1509,13 +1648,14 @@ document.getElementById("saveUploadBtn").addEventListener("click", async () => {
   btn.disabled = true;
   btn.textContent = "Uploading...";
   try{
+    const finalImageDataUrl = await bakeFilteredImageDataUrl(pendingImageDataUrl, getActiveCssFilter());
     const res = await fetch("/api/gallery", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
         "Authorization": "Bearer " + adminToken
       },
-      body: JSON.stringify({ title, category, imageDataUrl: pendingImageDataUrl })
+      body: JSON.stringify({ title, category, imageDataUrl: finalImageDataUrl })
     });
     const data = await res.json();
     if(res.status === 401){
@@ -1910,9 +2050,9 @@ async function renderWorkshopMarker(){
   const marker = new AdvancedMarkerElement({
     map: gMap,
     position: workshopPlace.location,
-    title: "Sharma ji Carpentry Works",
-    content: pin
+    title: "Sharma ji Carpentry Works"
   });
+  marker.append(pin);
 
   const infoContent = buildInfoContent(
     "Sharma ji Carpentry Works",
@@ -1938,6 +2078,10 @@ async function initInteractiveMap(){
 
   try{
     const cfgRes = await fetch("/api/config");
+    if(!cfgRes.ok){
+      statusEl.textContent = "Unable to load map configuration right now.";
+      return;
+    }
     const cfg = await cfgRes.json();
     if(!cfg.googleMapsApiKey){
       statusEl.textContent = "Google Maps API key is not configured yet.";
@@ -2121,9 +2265,9 @@ document.getElementById("myLocationBtn").addEventListener("click", () => {
       const userMarker = new AdvancedMarkerElement({
         map: gMap,
         position: userPos,
-        title: "Your Location",
-        content: pin
+        title: "Your Location"
       });
+      userMarker.append(pin);
       gMarkers.push(userMarker);
       gMap.panTo(userPos);
       gMap.setZoom(14);
